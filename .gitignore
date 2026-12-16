@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Internal client notes; keep out of the public repo
+hollydam-audit.md
+
+# GBP before/after evidence; internal only
+screenshots/
+photos/
