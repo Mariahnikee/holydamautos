@@ -68,6 +68,20 @@ const carImg = (c, eager = false) => c.images?.length
   ? `<img src="${esc(c.images[0])}" alt="${esc(carName(c))} for sale at ${esc(site.name)}, Lagos" width="800" height="500" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
   : carArt(`${c.make} ${c.model}`);
 
+// Responsive <picture> for images made by scripts/optimize_image.py (base-<w>.webp/.jpg).
+const photo = (base, widths, alt, { w, h, sizes = '100vw', eager = false, cls = '' } = {}) => {
+  const set = ext => widths.map(x => `${base}-${x}.${ext} ${x}w`).join(', ');
+  return `<picture><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">` +
+    `<img${cls ? ` class="${cls}"` : ''} src="${base}-${widths.at(-1)}.jpg" srcset="${set('jpg')}" sizes="${sizes}" alt="${esc(alt)}" width="${w}" height="${h}" ` +
+    `${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+};
+const YARD = [
+  ['/assets/img/yard-flags', 'Hollydam Autos car yard with flags and covered parking on LASU Road'],
+  ['/assets/img/yard-front-row', 'Row of tokunbo cars for sale at Hollydam Autos, Isheri Olofin'],
+  ['/assets/img/yard-suv', 'White Toyota RAV4 SUV for sale at Hollydam Autos, Lagos'],
+  ['/assets/img/yard-canopy', 'Toyota Highlander and Avalon under the canopy at Hollydam Autos'],
+];
+
 // ── schema ───────────────────────────────────────────────────
 const dealerId = abs('/#dealer');
 const dealer = {
@@ -75,8 +89,8 @@ const dealer = {
   '@id': dealerId,
   name: site.name,
   url: abs('/'),
-  logo: abs('/assets/img/logo.svg'),
-  image: abs('/assets/img/logo.svg'), // TODO: real yard photo (1200x900 JPG)
+  logo: abs('/assets/img/logo-512.png'),
+  image: [abs('/assets/img/hero-yard-1200.jpg'), abs('/assets/img/yard-gate-1000.jpg'), ...YARD.map(([b]) => abs(`${b}-600.jpg`))],
   telephone: site.phone,
   email: site.email,
   description: `Car dealer in ${A.locality}, ${A.area}, Lagos selling quality tokunbo and Nigerian-used cars, with car loans and swap deals.`,
@@ -101,7 +115,7 @@ const faqLd = qa => ({ '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@t
 
 // ── layout ───────────────────────────────────────────────────
 const NAV = [['/cars/', 'Cars for Sale'], ['/car-loan/', 'Car Loans'], ['/sell-or-swap/', 'Sell / Swap'], ['/about/', 'About'], ['/contact/', 'Contact']];
-const brandMark = `<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c9a24a"/><path d="M11 10v20M29 10v20M11 20h18" stroke="#0e1013" stroke-width="4" stroke-linecap="round"/></svg>`;
+const brandMark = `<img class="brand-mark" src="/assets/img/logo-96.png" width="48" height="48" alt="">`;
 
 function crumbsHtml(list) {
   return `<nav class="crumbs" aria-label="Breadcrumb">${list.map(([n, u], i) => i < list.length - 1 ? `<a href="${u}">${esc(n)}</a><span aria-hidden="true">›</span>` : `<span aria-current="page">${esc(n)}</span>`).join('')}</nav>`;
@@ -124,8 +138,9 @@ ${p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="ro
 <meta property="og:type" content="${p.ogType || 'website'}"><meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}">
 <meta property="og:url" content="${abs(p.path)}"><meta property="og:locale" content="en_NG">
-<meta property="og:image" content="${abs(p.ogImage || '/assets/img/og.png')}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:image" content="${abs(p.ogImage || '/assets/img/og.jpg')}">${p.ogImage ? '' : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo-96.png" type="image/png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+${p.preload || ''}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css?v=${V.css}">
@@ -201,6 +216,7 @@ const pages = [];
   ];
   pages.push({
     path: '/',
+    preload: '<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-yard-640.webp 640w, /assets/img/hero-yard-1200.webp 1200w" imagesizes="(max-width: 860px) 100vw, 520px" fetchpriority="high">',
     title: `${site.name} | Used Cars & Car Loans in Isheri, LASU Road, Lagos`,
     description: `Buy quality tokunbo & Nigerian-used cars in Alimosho, Lagos. Car loans, swap deals and verified papers at ${site.name}, ${A.locality}, LASU Road. Call ${site.phoneDisplay}.`,
     schema: [faqLd(faq)],
@@ -213,7 +229,7 @@ const pages = [];
 <div class="actions"><a class="btn btn-gold" href="/cars/">${I.search}Browse cars for sale</a><a class="btn btn-ghost" href="/car-loan/">${I.cash}Buy on car loan</a></div>
 <ul class="hero-points"><li>Verified customs papers</li><li>Pay monthly with car loans</li><li>Swap your old car</li></ul>
 </div>
-<div class="hero-art"><div class="frame"><!-- TODO: replace with real yard photo (WebP, 1200x900) -->${carArt('Hollydam Autos')}</div>
+<div class="hero-art"><div class="frame">${photo('/assets/img/hero-yard', [640, 1200], `Tokunbo Toyota SUV at the gate of ${site.name}, Royal Estate, LASU Road, Lagos`, { w: 1200, h: 900, sizes: '(max-width: 860px) 100vw, 520px', eager: true })}</div>
 <div class="hero-badge"><strong>Drive now, pay monthly</strong>Car loans with up to ${site.loan.tenors.at(-1)} months to pay</div></div>
 </div></section>
 
@@ -269,7 +285,12 @@ ${features([
 <div><h2>Common questions</h2>${faqHtml(faq)}</div>
 </div></section>
 
-<section class="section alt"><div class="wrap" style="text-align:center">
+<section class="section alt"><div class="wrap">
+<div class="section-head"><div><span class="eyebrow" style="color:var(--gold-ink)">Our yard</span><h2>Come see the cars in person</h2><p>Covered parking, clean cars and a team ready to show you around. Inspect and test drive at Royal Estate, LASU Road.</p></div><a class="btn btn-dark" data-track="directions" href="${directionsUrl}" target="_blank" rel="noopener">${I.pin}Get directions</a></div>
+<div class="yard-grid">${YARD.map(([b, alt]) => photo(b, [600], alt, { w: 600, h: 600, sizes: '(max-width: 680px) 50vw, 25vw' })).join('')}</div>
+</div></section>
+
+<section class="section"><div class="wrap" style="text-align:center">
 <h2>Bought a car from us?</h2>
 <p style="color:var(--muted)">Your review helps other Lagos buyers find a dealer they can trust.</p>
 ${site.reviewUrl ? `<a class="btn btn-gold" href="${site.reviewUrl}" target="_blank" rel="noopener">${I.star}Leave a Google review</a>` : `<a class="btn btn-gold" href="/contact/">${I.star}Talk to us</a>`}
@@ -320,7 +341,7 @@ for (const c of live) {
     driveWheelConfiguration: c.drive, vehicleEngine: { '@type': 'EngineSpecification', name: c.engine },
     mileageFromOdometer: { '@type': 'QuantitativeValue', value: c.mileageKm, unitCode: 'KMT' },
     itemCondition: c.condition === 'Brand new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
-    description: c.description, image: c.images?.length ? c.images.map(abs) : [abs('/assets/img/og.png')], sku: c.id.toUpperCase(),
+    description: c.description, image: c.images?.length ? c.images.map(abs) : [abs('/assets/img/og.jpg')], sku: c.id.toUpperCase(),
     ...(c.price ? { offers: { '@type': 'Offer', price: c.price, priceCurrency: 'NGN', availability: 'https://schema.org/InStock', url: abs(url), seller: { '@id': dealerId } } } : {}),
   };
   const specs = [['Year', c.year], ['Make', c.make], ['Model', `${c.model} ${c.trim || ''}`], ['Condition', c.condition], ['Mileage', km(c.mileageKm)], ['Engine', c.engine], ['Transmission', c.transmission], ['Fuel', c.fuel], ['Drive', c.drive], ['Body type', c.body], ['Colour', c.color], ['Stock ref', c.id.toUpperCase()]];
@@ -521,6 +542,7 @@ pages.push({
 </ul>
 </div>
 <div>
+<div style="border-radius:18px;overflow:hidden;margin-bottom:18px">${photo('/assets/img/yard-flags', [600], `${site.name} car yard on LASU Road, Isheri Olofin`, { w: 600, h: 600, sizes: '(max-width: 680px) 100vw, 520px' })}</div>
 <div class="feature" style="margin-bottom:18px"><div class="ico">${I.shield}</div><h3>Licensed &amp; verified</h3>
 <!-- TODO(client): add business registration (CAC RC/BN number), dealer licence and verified-vendor platform. -->
 <p>${esc(site.name)} is a registered, licensed car dealer and a verified vendor. Ask to see our credentials when you visit.</p></div>
@@ -553,7 +575,8 @@ pages.push({
 <!-- TODO(client): exact turn-by-turn directions and landmark near the gate. -->
 <p>We are inside Royal Estate along LASU Road, ${esc(A.locality)}. Coming from LASU main gate, head toward Isheri Olofin and look for Royal Estate. Call us when you arrive and we'll guide you in.</p>
 </div>
-<div><iframe class="map" title="Map showing ${esc(site.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(mapsQuery)}&z=16&output=embed"></iframe></div>
+<div><div style="border-radius:18px;overflow:hidden;margin-bottom:18px">${photo('/assets/img/yard-gate', [1000], `Gate of ${site.name}, Royal Estate, LASU Road: what to look for when you arrive`, { w: 1000, h: 750, sizes: '(max-width: 680px) 100vw, 560px' })}</div>
+<iframe class="map" title="Map showing ${esc(site.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(mapsQuery)}&z=16&output=embed"></iframe></div>
 </div></section>`,
 });
 
@@ -585,11 +608,11 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 // Sold cars 301 to inventory instead of dying as 404s (Netlify / Cloudflare Pages format).
 fs.writeFileSync(path.join(OUT, '_redirects'), sold.map(c => `${carUrl(c)} /cars/ 301`).join('\n') + '\n');
 fs.writeFileSync(path.join(OUT, '_headers'), `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
-fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({ name: site.name, short_name: 'Hollydam', start_url: '/', display: 'standalone', background_color: '#0e1013', theme_color: '#0e1013', icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2));
-fs.copyFileSync(path.join(ROOT, 'assets/img/logo.svg'), path.join(OUT, 'favicon.svg'));
+fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({ name: site.name, short_name: 'Hollydam', start_url: '/', display: 'standalone', background_color: '#0e1013', theme_color: '#0e1013', icons: [{ src: '/assets/img/logo-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/logo-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
+fs.copyFileSync(path.join(ROOT, 'assets/img/logo-96.png'), path.join(OUT, 'favicon.png'));
 
 const samples = live.filter(c => c.sample).length;
 console.log(`Built ${pages.length} pages → dist/  (${indexable.length} in sitemap, ${sold.length} sold redirects)`);
 if (samples) console.log(`⚠  ${samples} sample car(s) in data/cars.json — they are noindexed; replace with real stock before launch.`);
 if (!site.geo.lat) console.log('⚠  site.geo is empty — add lat/lng from the surviving GBP pin.');
-if (!fs.existsSync(path.join(ROOT, 'assets/img/og.png'))) console.log('⚠  assets/img/og.png missing — add a 1200x630 social share image.');
+if (!fs.existsSync(path.join(ROOT, 'assets/img/og.jpg'))) console.log('⚠  assets/img/og.jpg missing — add a 1200x630 social share image.');

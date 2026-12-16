@@ -29,14 +29,18 @@ Deploy `dist/` to Cloudflare Pages or Netlify. `_redirects` and `_headers` are g
 - Forms open WhatsApp with a prefilled message, so no backend and no personal data is stored. The loan form deliberately does not ask for BVN.
 
 ## Managing stock
-Add an object to `data/cars.json` (unique `id`), drop photos in `assets/cars/<id>/` as WebP (~1200×750), list them in `images`, rebuild. Set `"status": "sold"` to retire a car.
+Add an object to `data/cars.json` (unique `id`). Process each photo (resizes, makes WebP + JPG, strips EXIF/GPS):
+
+```
+python scripts/optimize_image.py path/to/photo.jpg assets/cars/hd001/1 --ratio 16:10 --widths 1200
+```
+
+Then list `/assets/cars/hd001/1-1200.jpg` etc. in the car's `images` and rebuild. Set `"status": "sold"` to retire a car.
 
 ## Before launch (TODO)
 - [ ] Confirm the surviving GBP listing; make `address`, `phone`, `geo`, `gbpUrl` match it exactly (audit §1.1)
 - [ ] Register the domain and set `url`; move email to `sales@<domain>`
 - [ ] Replace the 6 sample cars with real stock + photos
-- [ ] Real yard photo for the hero (search `TODO: replace with real yard photo` in `build.mjs`)
-- [ ] `assets/img/og.png` (1200×630) and the real logo (IMG_1280)
 - [ ] Car loan: partner lender name, real rate, minimum deposit, tenors, document list (`site.loan` + `TODO(client)` in the car-loan page)
 - [ ] About: Kareem's story, CAC number, dealer licence, verified-vendor platform
 - [ ] Hours (opening time, Sunday), directions from LASU gate, FB/TikTok handles, GBP review link

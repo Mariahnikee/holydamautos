@@ -53,7 +53,7 @@ p { margin: 0 0 1em; }
 .header { position: sticky; top: 0; z-index: 50; background: rgba(14, 16, 19, .96); backdrop-filter: blur(8px); color: #fff; border-bottom: 1px solid #23262c; }
 .header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: .02em; }
-.brand-mark { width: 38px; height: 38px; }
+.brand-mark { width: 48px; height: 48px; border-radius: 50%; }
 .brand small { display: block; font-size: .64rem; font-weight: 600; letter-spacing: .22em; color: var(--gold-2); text-transform: uppercase; }
 .nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
 .nav a { display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; font-weight: 600; color: #e4e6ea; }
@@ -78,6 +78,7 @@ p { margin: 0 0 1em; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 18px; }
 .hero-art { position: relative; }
 .hero-art .frame { aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; border: 1px solid #2b2f36; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7); }
+.hero-art .frame picture, .hero-art .frame img { width: 100%; height: 100%; object-fit: cover; }
 .hero-badge { position: absolute; left: -18px; bottom: -18px; background: var(--paper); color: var(--ink); border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow); font-size: .9rem; }
 .hero-badge strong { display: block; font-size: 1.05rem; }
 .hero-points { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 0; list-style: none; color: #c9ced6; font-size: .95rem; }
@@ -112,6 +113,12 @@ p { margin: 0 0 1em; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
 @media (max-width: 960px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 680px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } .section { padding: 52px 0; } }
+
+/* Yard gallery */
+.yard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.yard-grid img { border-radius: 14px; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+picture img { width: 100%; height: auto; }
+@media (max-width: 680px) { .yard-grid { grid-template-columns: 1fr 1fr; } }
 
 /* Car cards */
 .car-card { background: var(--paper); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: box-shadow .2s ease, transform .2s ease; }
