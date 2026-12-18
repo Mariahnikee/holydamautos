@@ -15,6 +15,9 @@ export default {
   // Preview mode shows placeholders ("To add: …") and the sample cars.
   // Set to false for launch: placeholders and sample listings disappear.
   preview: true,
+  // Show the owner-facing labels ("To add before launch" boxes, "Sample listing"
+  // tags and banners). Off for client presentations.
+  showNotes: false,
 
   phone: '+2348165705753',
   phoneDisplay: '0816 570 5753',

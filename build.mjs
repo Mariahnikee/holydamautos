@@ -40,7 +40,7 @@ const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { da
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // Owner placeholders: visible in preview mode, gone when site.preview is false.
-const todo = (what) => site.preview ? `<p class="todo"><strong>To add before launch</strong>${what}</p>` : '';
+const todo = (what) => site.preview && site.showNotes ? `<p class="todo"><strong>To add before launch</strong>${what}</p>` : '';
 const todos = [];
 
 // Stock. Sample cars only exist in preview mode; sold cars become 301s.
@@ -218,7 +218,7 @@ function carCard(c, i = 0) {
   const msg = `Hello Hollydam Autos, I'm interested in the ${carName(c)} (ref ${ref(c)}). Is it still available?`;
   const specs = [c.transmission, c.mileageKm ? km(c.mileageKm) : null, c.fuel, c.body].filter(Boolean);
   return `<article class="car-card" data-reveal style="--i:${i % 3}" data-make="${esc(c.make)}" data-model="${esc(c.model)}" data-body="${esc(c.body)}" data-cond="${esc(c.condition)}" data-trans="${esc(c.transmission)}" data-price="${c.price || ''}" data-year="${c.year}" data-km="${c.mileageKm || ''}">
-<div class="car-media">${carPic(c, 0, { sizes: cardSizes })}<div class="badges"><span class="badge">${esc(c.condition)}</span>${c.status === 'reserved' ? '<span class="badge reserved">Reserved</span>' : ''}${c.sample ? '<span class="badge sample">Sample listing</span>' : ''}</div></div>
+<div class="car-media">${carPic(c, 0, { sizes: cardSizes })}<div class="badges"><span class="badge">${esc(c.condition)}</span>${c.status === 'reserved' ? '<span class="badge reserved">Reserved</span>' : ''}${c.sample && site.showNotes ? '<span class="badge sample">Sample listing</span>' : ''}</div></div>
 <div class="car-body">
 <h3 class="car-title"><a href="${carUrl(c)}"><span class="yr">${c.year}</span>${esc(c.make)} ${esc(c.model)}${c.trim ? ` <span class="trim">${esc(c.trim)}</span>` : ''}</a></h3>
 <ul class="specs" aria-label="Key details">${specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
@@ -229,7 +229,7 @@ function carCard(c, i = 0) {
 const faqHtml = qa => `<div class="faq">${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 const LOAN_NOTE = L.confirmed ? `*Estimates assume ${L.downPct}% deposit over ${L.defaultTenor} months at ${L.rate}% a year. The lender sets the final terms after assessment.` : '';
 const hoursTable = `<table class="hours"><caption class="sr-only">Opening hours</caption><tbody>${site.hoursDisplay.map(([d, h]) => `<tr><td>${esc(d)}</td><td>${esc(h)}</td></tr>`).join('')}</tbody></table>`;
-const sampleNote = () => live.some(c => c.sample) && site.preview ? `<p class="notice" style="margin-bottom:24px">Preview: the cars marked “Sample listing” show how real stock will look. They are hidden from Google and disappear when <code>preview</code> is switched off.</p>` : '';
+const sampleNote = () => live.some(c => c.sample) && site.preview && site.showNotes ? `<p class="notice" style="margin-bottom:24px">Preview: the cars marked “Sample listing” show how real stock will look. They are hidden from Google and disappear when <code>preview</code> is switched off.</p>` : '';
 
 // ── pages ────────────────────────────────────────────────────
 const pages = [];
@@ -460,7 +460,7 @@ for (const c of live) {
     body: `${pageHero({ h1: esc(name), eyebrow: `${esc(c.condition)} · ${esc(c.body || '')} · Ref ${ref(c)}`, crumbs, lead: [c.mileageKm ? km(c.mileageKm) : null, c.transmission, c.fuel, c.color].filter(Boolean).map(esc).join(' · '),
       extra: `<div class="detail-head" style="margin-top:22px"><div class="price-big${c.price ? '' : ' ask'}">${c.price ? naira(c.price) : 'Price on request'}</div></div>` })}
 <section class="section tight"><div class="wrap">
-${c.sample && site.preview ? '<p class="notice" style="margin-bottom:24px">Sample listing: this shows how a real car page will look. It is hidden from Google and will be replaced by real stock.</p>' : ''}
+${c.sample && site.preview && site.showNotes ? '<p class="notice" style="margin-bottom:24px">Sample listing: this shows how a real car page will look. It is hidden from Google and will be replaced by real stock.</p>' : ''}
 <div class="detail">
 <div>
 <div class="gallery-main" id="gallery-main">${carPic(c, 0, { eager: true, sizes: '(max-width: 900px) 100vw, 720px' })}</div>
@@ -704,8 +704,8 @@ ${g.body}
 <li><strong>Documents on request.</strong> We’ll show you the papers for any car before you pay.</li>
 <li><strong>Here after the sale.</strong> Same address, same phone number, whenever you have a question.</li>
 </ul>
-<h2>Who you’ll meet</h2>
-${S.team ? `<p>${esc(S.team)}</p>` : todo('Who buyers will meet when they visit: names and roles, and a team photo if possible.')}
+${S.team ? `<h2>Who you’ll meet</h2>
+<p>${esc(S.team)}</p>` : todo('Who buyers will meet when they visit: names and roles, and a team photo if possible.')}
 </div>
 <div data-reveal style="--i:1">
 <figure class="photo-frame">${photo('/assets/img/story-flags', [600, 900], `Cars under the canopy at ${site.name} on LASU Road`, { w: 900, h: 1125, sizes: '(max-width: 760px) 100vw, 560px' })}</figure>
@@ -809,5 +809,5 @@ fs.copyFileSync(path.join(ROOT, 'assets/img/logo-96.png'), path.join(OUT, 'favic
 const samples = live.filter(c => c.sample).length;
 console.log(`Built ${pages.length} pages → dist/  (${indexable.length} in sitemap, ${sold.length} sold redirects)`);
 if (samples) console.log(`⚠  ${samples} sample car(s) shown (preview mode). They are noindexed; set preview: false or replace them before launch.`);
-if (site.preview) console.log('⚠  preview is on: “To add before launch” placeholders are visible. Set preview: false in site.config.mjs for launch.');
+if (site.preview && site.showNotes) console.log('⚠  preview labels are visible (showNotes: true). Set showNotes: false before showing the client.');
 if (todos.length) console.log('⚠  Still to confirm:\n   - ' + todos.join('\n   - '));
