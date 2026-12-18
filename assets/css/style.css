@@ -25,7 +25,7 @@
   --wa: #0f7a43;
   --wa-hover: #0c6738;
 
-  --display: "Instrument Serif", "Iowan Old Style", "Times New Roman", serif;
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, "Palatino Linotype", serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   --wrap: 1240px;

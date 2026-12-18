@@ -197,12 +197,12 @@ function footer() {
   return `<footer class="footer on-ink"><div class="wrap">
 <div class="footer-top">
 <div><a class="brand" href="/">${brand}</a>
-<p>Tokunbo and Nigerian-used cars, car financing and swaps from our yard in ${esc(A.locality)}, ${esc(A.area)}, Lagos.</p>
+<p>Tokunbo and Nigerian-used cars, car financing and swaps in ${esc(A.locality)}, ${esc(A.area)}, Lagos.</p>
 ${soc.length ? `<p>${soc.map(([k, u]) => `<a href="${u}" rel="noopener" target="_blank">${k[0].toUpperCase() + k.slice(1)}</a>`).join(' · ')}</p>` : ''}</div>
 <div><h2>Explore</h2><ul>${NAV.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
 <div><h2>Shop by make</h2><ul>${makes.slice(0, 6).map(m => `<li><a href="${makeUrl(m)}">${esc(m)} for sale</a></li>`).join('')}<li><a href="/cars/?cond=Tokunbo">Tokunbo cars</a></li><li><a href="/cars/?cond=Nigerian+used">Nigerian-used cars</a></li></ul></div>
 <div><h2>Buyer guides</h2><ul>${guides.map(g => `<li><a href="/guides/${g.slug}/">${esc(g.h1)}</a></li>`).join('')}</ul></div>
-<div><h2>Visit the yard</h2>
+<div><h2>Visit us</h2>
 <address class="nap">${esc(site.name)}<br>${esc(A.street)},<br>${esc(A.locality)}, ${esc(A.area)},<br>${esc(A.city)}, Nigeria<br>
 <a href="tel:${site.phone}" data-loc="footer">${site.phoneDisplay}</a><br><a href="mailto:${site.email}">${site.email}</a></address>
 <p>${site.hoursDisplay.map(([d, h]) => `${esc(d)}: ${esc(h)}`).join('<br>')}</p>
@@ -247,20 +247,20 @@ const pages = [];
     body: `
 <section class="hero on-ink"><div class="hero-grid">
 <div class="hero-copy">
-<span class="eyebrow">Car dealer · ${esc(A.locality)}, LASU Road</span>
-<h1>Tokunbo and Nigerian-used cars you can <em>see, drive</em> and finance.</h1>
-<p class="lead">Our yard is in Royal Estate, 1 LASU Road, Isheri Olofin. See what’s in stock here, then come and look the car over in person, or ask us about it on WhatsApp first.</p>
+<span class="eyebrow">Car dealer in ${esc(A.locality)}, Lagos</span>
+<h1>Tokunbo and Nigerian-used cars <em>for sale in Lagos</em>.</h1>
+<p class="lead">See the cars we have in stock, then visit us in ${esc(A.locality)} to inspect and test-drive before you buy. Questions first? Message us on WhatsApp.</p>
 <div class="actions"><a class="btn btn-gold" href="/cars/">Explore available cars${I.arrow}</a><a class="btn btn-line" href="${wa('Hello Hollydam Autos, I would like to speak with your team.')}" target="_blank" rel="noopener" data-loc="hero">${I.wa}Speak with our team</a></div>
 <ul class="hero-meta"><li>${I.pin}${esc(A.street)}</li><li>${I.clock}${esc(site.hoursDisplay[0][0])}, ${esc(site.hoursDisplay[0][1])}</li><li>${I.phone}<a href="tel:${site.phone}" data-loc="hero">${site.phoneDisplay}</a></li></ul>
 </div>
-<figure class="hero-media">${photo('/assets/img/hero-showroom', [720, 1100, 1600], `A white Toyota RAV4 at the gate of ${site.name}, Royal Estate, LASU Road, Lagos`, { w: 1600, h: 1400, sizes: '(max-width: 900px) 100vw, 55vw', eager: true })}<figcaption>At our gate, Royal Estate, LASU Road</figcaption></figure>
+<figure class="hero-media">${photo('/assets/img/hero-showroom', [720, 1100, 1600], `A white Toyota RAV4 at the gate of ${site.name}, Royal Estate, LASU Road, Lagos`, { w: 1600, h: 1400, sizes: '(max-width: 900px) 100vw, 55vw', eager: true })}</figure>
 </div></section>
 
 <section class="section paper"><div class="wrap split center">
-<p class="statement" data-reveal>One yard on LASU Road, with real cars you can <em>walk round</em> before you decide.</p>
+<p class="statement" data-reveal>See the car in person and test-drive it <em>before you pay</em>.</p>
 <div class="intro-body" data-reveal style="--i:1">
-<p>${esc(site.name)} sells tokunbo and Nigerian-used cars from Royal Estate in ${esc(A.locality)}, ${esc(A.area)}. Every car on this website has its own page with the year, condition and price, and a button that starts a WhatsApp chat about that exact car.</p>
-<p>Pay outright, spread the cost with a car loan from a partner lender, or put the car you drive now toward your next one.</p>
+<p>${esc(site.name)} is a car dealer in ${esc(A.locality)}, ${esc(A.area)}. Every car listed here shows its price, year and condition, and you can ask about any car on WhatsApp with one tap.</p>
+<p>Pay in full, pay part of it with a car loan, or swap your current car toward a new one.</p>
 <ul class="intro-facts">
 <li><strong>Where</strong>${esc(A.locality)}, ${esc(A.area)}</li>
 <li><strong>Open</strong>${esc(site.hoursDisplay[0][0])}</li>
@@ -271,15 +271,15 @@ const pages = [];
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head"><div data-reveal><span class="eyebrow">Available now</span><h2>Cars for sale at the yard</h2><p>A selection from current stock. Open any car for photos, full specifications and a WhatsApp button for that car.</p></div>
+<div class="section-head"><div data-reveal><span class="eyebrow">In stock</span><h2>Cars available now</h2><p>Tap any car to see its photos, details and price.</p></div>
 <a class="btn btn-dark" href="/cars/" data-reveal>${live.length ? 'View all ' + plural(live.length, 'car') : 'Cars for sale'}${I.arrow}</a></div>
 ${sampleNote()}
-${live.length ? `<div class="grid-3">${featured.map(carCard).join('')}</div>` : `<div class="empty"><h2>New stock is on its way</h2><p>We’re updating the website with the cars at the yard. Ask us on WhatsApp what’s available today.</p><a class="btn btn-wa" href="${wa('Hello Hollydam Autos, which cars do you have available today?')}" target="_blank" rel="noopener" data-loc="home-empty">${I.wa}Ask what’s available</a></div>`}
+${live.length ? `<div class="grid-3">${featured.map(carCard).join('')}</div>` : `<div class="empty"><h2>New cars coming soon</h2><p>We’re adding our latest cars to the website. Message us on WhatsApp to ask what’s available today.</p><a class="btn btn-wa" href="${wa('Hello Hollydam Autos, which cars do you have available today?')}" target="_blank" rel="noopener" data-loc="home-empty">${I.wa}Ask what’s available</a></div>`}
 ${LOAN_NOTE ? `<p class="fine">${LOAN_NOTE}</p>` : ''}
 </div></section>
 
 ${live.length ? '' : '<!--'}<section class="section sand"><div class="wrap">
-<div class="section-head"><div data-reveal><span class="eyebrow">Browse</span><h2>Shop by make or body type</h2><p>Jump straight to the cars you’re interested in.</p></div></div>
+<div class="section-head"><div data-reveal><span class="eyebrow">Browse</span><h2>Browse by brand or body type</h2><p>Find the kind of car you want, faster.</p></div></div>
 <div class="browse">
 <ul class="make-list" data-reveal>${makes.map(m => `<li><a href="${makeUrl(m)}"><span class="mk">${esc(m)}</span><span class="n">${plural(count('make', m), 'car')}</span></a></li>`).join('')}</ul>
 <ul class="body-list" data-reveal style="--i:1">${bodies.map(b => `<li><a href="/cars/?body=${encodeURIComponent(b)}">${esc(b)}s<span class="n">${count('body', b)}</span></a></li>`).join('')}${conds.map(cd => `<li><a href="/cars/?cond=${encodeURIComponent(cd)}">${esc(cd)}<span class="n">${count('condition', cd)}</span></a></li>`).join('')}</ul>
@@ -287,45 +287,45 @@ ${live.length ? '' : '<!--'}<section class="section sand"><div class="wrap">
 </div></section>${live.length ? '' : '-->'}
 
 <section class="section paper"><div class="wrap">
-<div class="section-head"><div data-reveal><span class="eyebrow">Why buy from us</span><h2>Buying a car should feel <em>straightforward</em>.</h2></div></div>
+<div class="section-head"><div data-reveal><span class="eyebrow">Why buy from us</span><h2>Why buy from <em>Hollydam Autos</em></h2></div></div>
 <ol class="reasons">
-<li data-reveal><h3>See it, drive it, then decide</h3><p>The cars are at our yard in ${esc(A.locality)}. Walk round the car, start it from cold, take it for a test drive and bring your own mechanic if you like.</p></li>
-<li data-reveal style="--i:1"><h3>Papers you can check</h3><p>Ask to see the documents for any car before you pay, and we’ll go through them with you. Not sure what to look for? Read our <a href="/guides/buying-a-used-car-in-lagos/">guide to used-car papers</a>.</p></li>
-<li data-reveal><h3>More than one way to pay</h3><p>Pay by cash or transfer, or spread the cost with a <a href="/car-loan/">car loan</a> from a partner lender, subject to their approval.</p></li>
-<li data-reveal style="--i:1"><h3>Swap the car you drive now</h3><p>Bring your current car for a valuation and put its value toward your next one. <a href="/sell-or-swap/">How swapping works</a>.</p></li>
+<li data-reveal><h3>Inspect and test-drive</h3><p>Come to us in ${esc(A.locality)}, check the car properly and take it for a drive. You’re welcome to bring your own mechanic.</p></li>
+<li data-reveal style="--i:1"><h3>Check the papers first</h3><p>We’ll show you the documents for any car before you pay. Not sure what to check? Read our <a href="/guides/buying-a-used-car-in-lagos/">guide to used-car papers</a>.</p></li>
+<li data-reveal><h3>Flexible payment</h3><p>Pay by cash or bank transfer, or pay part now and the rest monthly with a <a href="/car-loan/">car loan</a> from a partner lender (subject to approval).</p></li>
+<li data-reveal style="--i:1"><h3>Swap your old car</h3><p>Bring your current car for a valuation and use its value toward your next one. <a href="/sell-or-swap/">How swapping works</a>.</p></li>
 </ol>
 </div></section>
 
 <section class="section on-ink"><div class="wrap finance">
-<div data-reveal><span class="eyebrow">Car financing</span><h2>Drive it home now, <em>pay monthly</em>.</h2>
-<p>If you can’t pay the full price at once, a partner lender can pay part of it. You pay a deposit, drive the car home and repay the lender every month. The lender assesses your income and sets the final rate and terms; we help you get your documents ready.</p>
+<div data-reveal><span class="eyebrow">Car loans</span><h2>Pay a deposit, <em>drive it home</em>, pay the rest monthly.</h2>
+<p>Can’t pay the full price at once? A partner lender can pay part of it for you. You pay a deposit, take the car home and repay the lender every month. The lender checks your income and sets the final terms. We help you prepare your documents.</p>
 ${L.confirmed ? `<ul class="checks"><li>Deposit from ${L.downPct}% of the price</li><li>${L.tenors[0]} to ${L.tenors.at(-1)} months to repay</li>${L.lender ? `<li>Financing by ${esc(L.lender)}</li>` : ''}</ul>` : ''}
 <div class="btn-row" style="margin-top:28px"><a class="btn btn-gold" href="/car-loan/#calculator">Estimate a monthly payment${I.arrow}</a><a class="btn btn-line" href="${wa('Hello Hollydam Autos, I would like to ask about car financing.')}" target="_blank" rel="noopener" data-loc="finance">${I.wa}Ask about financing</a></div></div>
 <ol class="finance-steps" data-reveal style="--i:1">
-<li><strong>Choose a car</strong>From the website or at the yard.</li>
+<li><strong>Choose a car</strong>On the website or in person.</li>
 <li><strong>Send your details</strong>We tell you which documents the lender needs.</li>
-<li><strong>The lender assesses</strong>They review your income and confirm an offer.</li>
-<li><strong>Pay your deposit and drive</strong>Collect the keys and repay monthly.</li>
+<li><strong>Get approved</strong>The lender checks your income and makes an offer.</li>
+<li><strong>Pay the deposit and drive</strong>Take the keys and repay monthly.</li>
 </ol>
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head"><div data-reveal><span class="eyebrow">Services</span><h2>Buy, swap, finance, or ask for a car</h2></div></div>
+<div class="section-head"><div data-reveal><span class="eyebrow">Services</span><h2>How we can help</h2></div></div>
 <div class="services" data-reveal>
-<div class="service"><span class="num">01</span><h3>Sell or swap</h3><p>Trade in the car you drive now, or sell it to us outright. Send details and photos on WhatsApp for a first estimate.</p><a class="link-arrow" href="/sell-or-swap/">Sell or swap your car${I.arrow}</a></div>
-<div class="service"><span class="num">02</span><h3>Car financing</h3><p>Spread the cost of any car in our stock with a loan from a partner lender. Try the calculator to see what fits your income.</p><a class="link-arrow" href="/car-loan/">How car loans work${I.arrow}</a></div>
-<div class="service"><span class="num">03</span><h3>Looking for something?</h3><p>Not seeing the car you want? Tell us the make, model, year and budget, and we’ll tell you if we have it or something close.</p><a class="link-arrow" href="${wa('Hello Hollydam Autos, I am looking for this car: ')}" target="_blank" rel="noopener" data-loc="services">Tell us what you want${I.arrow}</a></div>
+<div class="service"><span class="num">01</span><h3>Sell or swap</h3><p>Trade in your current car or sell it to us. Send photos and details on WhatsApp and we’ll give you a first estimate.</p><a class="link-arrow" href="/sell-or-swap/">Sell or swap your car${I.arrow}</a></div>
+<div class="service"><span class="num">02</span><h3>Car loans</h3><p>Pay for any car in our stock over time with a loan from a partner lender. Use the calculator to see what fits your budget.</p><a class="link-arrow" href="/car-loan/">How car loans work${I.arrow}</a></div>
+<div class="service"><span class="num">03</span><h3>Can’t find your car?</h3><p>Tell us the make, model, year and your budget. We’ll let you know if we have it or something similar.</p><a class="link-arrow" href="${wa('Hello Hollydam Autos, I am looking for this car: ')}" target="_blank" rel="noopener" data-loc="services">Tell us what you want${I.arrow}</a></div>
 </div>
 </div></section>
 
 <section class="section paper"><div class="wrap story">
 <div class="story-photos" data-reveal>
 <figure>${photo('/assets/img/story-canopy', [800, 1200], `Toyota Highlanders and an Avalon parked under the canopy at ${site.name}`, { w: 1200, h: 900, sizes: '(max-width: 860px) 60vw, 360px' })}</figure>
-<figure class="tall">${photo('/assets/img/story-flags', [600, 900], `Cars under the canopy beside the flags at the ${site.name} yard`, { w: 900, h: 1125, sizes: '(max-width: 860px) 38vw, 230px' })}</figure>
+<figure class="tall">${photo('/assets/img/story-flags', [600, 900], `Cars under the canopy beside the flags at ${site.name}`, { w: 900, h: 1125, sizes: '(max-width: 860px) 38vw, 230px' })}</figure>
 </div>
-<div data-reveal style="--i:1"><span class="eyebrow">The yard</span>
-<h2>A car dealer you can <em>visit, call and come back to</em>.</h2>
-<p>${esc(site.name)} runs from our yard in Royal Estate on LASU Road. The cars are parked under cover, the gate is open six days a week, and the phone number on this website is the one we answer.</p>
+<div data-reveal style="--i:1"><span class="eyebrow">About us</span>
+<h2>A real dealer you can <em>visit in person</em>.</h2>
+<p>Our cars are parked under cover at our premises in ${esc(A.locality)}, and we’re open six days a week. When you call the number on this website, our team answers, before and after you buy.</p>
 <p style="margin-top:24px"><a class="link-arrow" href="/about/">More about us${I.arrow}</a></p>
 </div>
 </div></section>
@@ -337,19 +337,19 @@ ${site.testimonials.length ? `<section class="section"><div class="wrap">
 
 <section class="section"><div class="wrap">
 <div class="visit" data-reveal>
-<div class="visit-photo">${photo('/assets/img/visit-front-row', [700, 1100], `Cars lined up along the fence at the ${site.name} yard, Royal Estate, LASU Road`, { w: 1100, h: 825, sizes: '(max-width: 860px) 100vw, 640px' })}</div>
-<div class="visit-info"><span class="eyebrow">Visit the yard</span><h2>Find us on LASU Road</h2>
+<div class="visit-photo">${photo('/assets/img/visit-front-row', [700, 1100], `Cars lined up along the fence at ${site.name}, Royal Estate, LASU Road`, { w: 1100, h: 825, sizes: '(max-width: 860px) 100vw, 640px' })}</div>
+<div class="visit-info"><span class="eyebrow">Visit us</span><h2>Come and see the cars</h2>
 <address class="nap">${esc(site.name)}<br>${esc(A.street)}, ${esc(A.locality)},<br>${esc(A.area)}, ${esc(A.city)}</address>
 ${hoursTable}
-<div class="btn-row"><a class="btn btn-dark" data-track="directions" href="${directionsUrl}" target="_blank" rel="noopener">${I.pin}Get directions</a><a class="btn btn-line" href="tel:${site.phone}" data-loc="visit">${I.phone}Call the yard</a></div>
-<p class="fine" style="margin-top:22px">Close to ${site.areas.filter(a => a !== A.locality && a !== 'LASU Road' && a !== A.area).join(', ')} and the rest of ${esc(A.area)}.</p>
+<div class="btn-row"><a class="btn btn-dark" data-track="directions" href="${directionsUrl}" target="_blank" rel="noopener">${I.pin}Get directions</a><a class="btn btn-line" href="tel:${site.phone}" data-loc="visit">${I.phone}Call us</a></div>
+<p class="fine" style="margin-top:22px">Easy to reach from ${site.areas.filter(a => a !== A.locality && a !== 'LASU Road' && a !== A.area).join(', ')} and the rest of ${esc(A.area)}.</p>
 </div></div>
 </div></section>
 
 <section class="section on-ink cta-final"><div class="wrap" data-reveal>
-<span class="eyebrow">Ready when you are</span>
-<h2>Seen a car you like? <em>Ask us about it.</em></h2>
-<p>Send the car’s name or a screenshot on WhatsApp, or call the yard. We’ll tell you if it’s still available and when you can come and see it.</p>
+<span class="eyebrow">Questions?</span>
+<h2>Found a car you like? <em>Message us.</em></h2>
+<p>Send us the car’s name or a screenshot on WhatsApp, or give us a call. We’ll confirm it’s still available and arrange a time for you to see it.</p>
 <div class="btn-row"><a class="btn btn-wa" href="${wa('Hello Hollydam Autos, I saw a car on your website and I would like to ask about it.')}" target="_blank" rel="noopener" data-loc="final-cta">${I.wa}Chat on WhatsApp</a><a class="btn btn-line" href="tel:${site.phone}" data-loc="final-cta">${I.phone}Call ${site.phoneDisplay}</a></div>
 </div></section>`,
   });
@@ -367,7 +367,7 @@ ${hoursTable}
     title: `Cars for Sale in Lagos: Tokunbo & Nigerian-Used | ${site.name}`,
     description: `${plural(live.length, 'car')} for sale on LASU Road, Alimosho, Lagos: ${makes.slice(0, 4).join(', ')}. Filter by make, price and body type, then ask on WhatsApp.`,
     crumbs, schema: [itemList],
-    body: `${pageHero({ h1: 'Cars for sale in Lagos', eyebrow: `${plural(live.length, 'car')} available`, lead: `Tokunbo and Nigerian-used cars at our yard in ${esc(A.locality)}, on LASU Road. Filter by make, price or body type, then open any car for photos, specifications and a WhatsApp button.`, crumbs })}
+    body: `${pageHero({ h1: 'Cars for sale in Lagos', eyebrow: `${plural(live.length, 'car')} available`, lead: `Tokunbo and Nigerian-used cars available now in ${esc(A.locality)}, Lagos. Use the filters to narrow down by brand, price or body type, then tap a car for photos and details.`, crumbs })}
 <section class="section tight"><div class="wrap">
 ${sampleNote()}
 <details class="filters" id="filters" open>
@@ -387,11 +387,11 @@ ${sampleNote()}
 </form>
 </details>
 <div class="grid-3" id="inventory">${live.map(carCard).join('')}</div>
-<div class="empty" id="empty"${live.length ? ' hidden' : ''}><h2>Nothing matches that search yet</h2><p>Stock changes often, and some cars sell before they reach the website. Tell us what you’re after and we’ll let you know what we have.</p><a class="btn btn-wa" href="${wa('Hello Hollydam Autos, I am looking for a car that is not on your website: ')}" target="_blank" rel="noopener" data-loc="empty-state">${I.wa}Tell us what you want</a></div>
+<div class="empty" id="empty"${live.length ? ' hidden' : ''}><h2>No cars match your search</h2><p>Our stock changes often, and some cars sell before they reach the website. Tell us what you’re looking for and we’ll let you know what we have.</p><a class="btn btn-wa" href="${wa('Hello Hollydam Autos, I am looking for a car that is not on your website: ')}" target="_blank" rel="noopener" data-loc="empty-state">${I.wa}Tell us what you want</a></div>
 <p class="fine">Cars that have been sold are taken off this page. Cars with a price set filter by price; “price on request” cars show when no price filter is set.${LOAN_NOTE ? ' ' + LOAN_NOTE : ''}</p>
 </div></section>
 <section class="section paper"><div class="wrap split">
-<div data-reveal><span class="eyebrow">Can’t see it?</span><h2>Tell us the car you want</h2><p>Send the make, model, year and budget. If we have it, or something close, we’ll send photos and details on WhatsApp.</p>
+<div data-reveal><span class="eyebrow">Can’t find it?</span><h2>Tell us the car you want</h2><p>Send the make, model, year and your budget. If we have it or something similar, we’ll send photos and details on WhatsApp.</p>
 <a class="btn btn-wa" href="${wa('Hello Hollydam Autos, I am looking for this car: ')}" target="_blank" rel="noopener" data-loc="inventory-request">${I.wa}Ask on WhatsApp</a></div>
 <div data-reveal style="--i:1"><span class="eyebrow">Before you buy</span><h2>Read our buyer guides</h2>
 <ul class="checks">${guides.map(g => `<li><a href="/guides/${g.slug}/">${esc(g.h1)}</a></li>`).join('')}</ul></div>
@@ -417,7 +417,7 @@ for (const m of makes) {
     description: `${plural(list.length, `${m} car`)} for sale at ${site.name} in ${A.locality}, Alimosho, Lagos: ${[...new Set(list.map(c => c.model))].join(', ')}. Prices, specs and WhatsApp enquiry for every car.`,
     crumbs,
     schema: [{ '@type': 'ItemList', name: `${m} cars for sale`, itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(carUrl(c)), name: carName(c) })) }],
-    body: `${pageHero({ h1: `${esc(m)} cars for sale in Lagos`, eyebrow: `${plural(list.length, 'car')} in stock`, lead: esc(MAKE_NOTES[m] || `Every ${m} we have for sale at our yard on LASU Road, ${A.locality}.`), crumbs })}
+    body: `${pageHero({ h1: `${esc(m)} cars for sale in Lagos`, eyebrow: `${plural(list.length, 'car')} in stock`, lead: esc(MAKE_NOTES[m] || `Every ${m} we have for sale in ${A.locality}, Lagos.`), crumbs })}
 <section class="section tight"><div class="wrap">
 ${sampleNote()}
 <div class="grid-3">${list.map(carCard).join('')}</div>
@@ -478,10 +478,10 @@ ${c.features?.length ? `<div class="detail-block"><h2>Key features</h2><ul class
 <div class="detail-block"><h2>Papers and condition</h2>
 ${docs ? `<ul class="checks">${docs.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
 ${c.inspection ? `<p>${esc(c.inspection)}</p>` : ''}
-<p>${docs ? 'We’ll show you the original documents at the yard before you pay.' : 'Ask us which documents come with this car and we’ll show you the originals at the yard before you pay.'} New to this? Read <a href="/guides/${c.condition === 'Tokunbo' ? 'tokunbo-car-buying-checklist' : 'buying-a-used-car-in-lagos'}/">what to check before you buy</a>.</p></div>
+<p>${docs ? 'We’ll show you the original documents in person before you pay.' : 'Ask us which documents come with this car and we’ll show you the originals in person before you pay.'} New to this? Read <a href="/guides/${c.condition === 'Tokunbo' ? 'tokunbo-car-buying-checklist' : 'buying-a-used-car-in-lagos'}/">what to check before you buy</a>.</p></div>
 </div>
 <aside class="buy-box" aria-label="Price and enquiry">
-<div class="status${c.status === 'reserved' ? ' reserved' : ''}">${c.status === 'reserved' ? 'Reserved: ask to join the waiting list' : 'Available at the yard'}</div>
+<div class="status${c.status === 'reserved' ? ' reserved' : ''}">${c.status === 'reserved' ? 'Reserved: ask to join the waiting list' : 'Available: come and see it'}</div>
 <div class="price${c.price ? '' : ' ask'}">${c.price ? naira(c.price) : 'Price on request'}</div>
 ${c.price && L.confirmed ? `<div>or about <strong>${naira(monthly(c.price))}/month</strong> with a car loan*</div>` : ''}
 <a class="btn btn-wa btn-block" data-car="${c.id}" data-loc="buy-box" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}Ask about this car</a>
@@ -519,7 +519,7 @@ ${related.length ? `<section class="section paper"><div class="wrap"><div class=
     description: `Buy a tokunbo or Nigerian-used car in Lagos and pay monthly. Estimate your repayments with our calculator, see the documents lenders ask for, and apply on WhatsApp.`,
     crumbs, schema: [service, faqLd(faq)],
     waMsg: 'Hello Hollydam Autos, I would like to ask about a car loan.',
-    body: `${pageHero({ h1: 'Car loans: drive now, <em>pay monthly</em>', eyebrow: 'Car financing', lead: `Pay a deposit, drive your car home from ${esc(A.locality)}, and repay a partner lender every month. Here’s how it works and what you’ll need.`, crumbs })}
+    body: `${pageHero({ h1: 'Car loans: drive now, <em>pay monthly</em>', eyebrow: 'Car loans', lead: `Pay a deposit, take your car home and repay a partner lender every month. Here’s how it works and what you’ll need.`, crumbs })}
 
 <section class="section" id="calculator"><div class="wrap split">
 <div data-reveal>
@@ -545,10 +545,10 @@ ${L.confirmed
 <section class="section on-ink"><div class="wrap">
 <div class="section-head"><div><span class="eyebrow">Step by step</span><h2>How a car loan works</h2></div></div>
 <ol class="steps">
-<li><strong>Choose your car</strong>Pick any car from our stock, online or at the yard.</li>
+<li><strong>Choose your car</strong>Pick any car from our stock, online or in person.</li>
 <li><strong>Apply</strong>Send your details on WhatsApp. We tell you which documents to bring.</li>
-<li><strong>Assessment</strong>The lender reviews your income and documents and confirms an offer.</li>
-<li><strong>Pay your deposit</strong>Pay your share of the price and sign the loan agreement.</li>
+<li><strong>Assessment</strong>The lender checks your income and documents and makes an offer.</li>
+<li><strong>Pay your deposit</strong>Pay your deposit and sign the loan agreement.</li>
 <li><strong>Drive home</strong>Collect the keys and papers, then repay monthly.</li>
 </ol>
 </div></section>
@@ -615,14 +615,14 @@ ${L.confirmed ? '' : todo('The partner lender’s exact document checklist (this
     description: `Swap your car for a newer one or sell it to ${site.name} on LASU Road, Lagos. Send photos on WhatsApp for a first estimate, then bring it in.`,
     crumbs, waMsg: 'Hello Hollydam Autos, I want to sell / swap my car.',
     schema: [{ '@type': 'Service', name: 'Car swap and trade-in', serviceType: 'Vehicle trade-in', provider: { '@id': dealerId }, areaServed: { '@type': 'City', name: 'Lagos' }, url: abs('/sell-or-swap/') }],
-    body: `${pageHero({ h1: 'Sell or swap <em>your car</em>', eyebrow: 'Trade-in', lead: 'Upgrade without the stress of selling privately. Put your current car’s value toward one from our stock, or sell it to us outright.', crumbs })}
+    body: `${pageHero({ h1: 'Sell or swap <em>your car</em>', eyebrow: 'Trade-in', lead: 'Upgrade without the stress of selling your car yourself. Use its value toward a car from our stock, or sell it to us for cash.', crumbs })}
 <section class="section"><div class="wrap split">
 <div data-reveal>
-<span class="eyebrow">How it works</span><h2>Four steps to your next car</h2>
+<span class="eyebrow">How it works</span><h2>How swapping works</h2>
 <ol class="reasons" style="grid-template-columns:1fr">
 <li><h3>Send the details</h3><p>Share the make, model, year, mileage and a few photos on WhatsApp.</p></li>
-<li><h3>Get a first estimate</h3><p>We give you a guide figure, then confirm it after we inspect the car at the yard.</p></li>
-<li><h3>Choose your next car</h3><p>Pick from <a href="/cars/">our stock</a>. We take your car’s agreed value off the price.</p></li>
+<li><h3>Get an estimate</h3><p>We give you a rough price, then confirm it after we inspect the car in person.</p></li>
+<li><h3>Choose your next car</h3><p>Pick from <a href="/cars/">our stock</a>. We take your car’s agreed value off its price.</p></li>
 <li><h3>Pay the difference</h3><p>Pay the balance outright, or use your car’s value as the deposit for a <a href="/car-loan/">car loan</a>.</p></li>
 </ol>
 <h3 style="margin-top:28px">What to bring</h3>
@@ -653,7 +653,7 @@ ${L.confirmed ? '' : todo('The partner lender’s exact document checklist (this
     description: 'Plain advice for buying a car in Lagos: tokunbo vs Nigerian-used, what to check before you buy, the papers you need, and choosing a car on your budget.',
     crumbs,
     schema: [{ '@type': 'CollectionPage', name: 'Car buyer guides', url: abs('/guides/'), hasPart: guides.map(g => ({ '@type': 'Article', headline: g.title, url: abs(`/guides/${g.slug}/`) })) }],
-    body: `${pageHero({ h1: 'Buyer guides', eyebrow: 'Before you buy', lead: 'Straight answers to the questions we hear most at the yard. Read them before you buy a car, from us or anyone else.', crumbs })}
+    body: `${pageHero({ h1: 'Buyer guides', eyebrow: 'Before you buy', lead: 'Simple answers to the questions buyers ask us most. Worth reading before you buy a car from anyone.', crumbs })}
 <section class="section"><div class="wrap"><div class="guide-list">${guides.map((g, i) => `<article class="guide-card" data-reveal style="--i:${i % 3}"><span class="kicker">${esc(g.kicker)}</span><h3><a href="/guides/${g.slug}/">${esc(g.h1)}</a></h3><p>${esc(g.description)}</p></article>`).join('')}</div></div></section>`,
   });
   for (const g of guides) {
@@ -683,7 +683,7 @@ ${g.body}
 // About
 {
   const S = site.story;
-  if (!S.team) todos.push('About: who buyers meet at the yard (site.story.team)');
+  if (!S.team) todos.push('About: who buyers meet when they visit (site.story.team)');
   if (!S.credentials) todos.push('About: licence / verified-vendor details (site.story.credentials)');
   const crumbs = [['Home', '/'], ['About', '/about/']];
   pages.push({
@@ -692,35 +692,35 @@ ${g.body}
     description: `${site.name} is a car dealer at Royal Estate, 1 LASU Road, Isheri Olofin, Alimosho, Lagos, selling tokunbo and Nigerian-used cars, with car loans and swaps.`,
     crumbs,
     schema: [{ '@type': 'AboutPage', url: abs('/about/'), about: { '@id': dealerId } }],
-    body: `${pageHero({ h1: `About ${esc(site.name)}`, eyebrow: 'Our story', lead: `A car yard in Royal Estate on LASU Road, ${esc(A.locality)}, selling tokunbo and Nigerian-used cars to buyers across ${esc(A.area)} and beyond.`, crumbs })}
+    body: `${pageHero({ h1: `About ${esc(site.name)}`, eyebrow: 'About us', lead: `We sell tokunbo and Nigerian-used cars from ${esc(A.locality)} to buyers across ${esc(A.area)} and the rest of Lagos.`, crumbs })}
 <section class="section"><div class="wrap split">
 <div class="prose" data-reveal>
 <h2 style="margin-top:0">Who we are</h2>
-<p>${esc(site.name)} runs from our yard at ${esc(A.street)}, ${esc(A.locality)}. We sell tokunbo and Nigerian-used cars, help buyers spread the cost through partner lenders, and take cars in part-exchange when you want to swap.</p>
-<h2>How we like to do business</h2>
+<p>${esc(site.name)} is a car dealer at ${esc(A.street)}, ${esc(A.locality)}. We sell tokunbo and Nigerian-used cars, help buyers pay over time through partner lenders, and accept your current car as part-payment.</p>
+<h2>How we work</h2>
 <ul class="checks">
-<li><strong>You see the car first.</strong> Inspect it at the yard and take it for a test drive before you decide.</li>
-<li><strong>Clear prices.</strong> Where a car has a price, it’s on the website. Where it doesn’t, ask and we’ll tell you.</li>
-<li><strong>Papers in the open.</strong> Ask to see the documents for any car before you pay.</li>
-<li><strong>Still here after the sale.</strong> Same yard, same phone number, if you have a question later.</li>
+<li><strong>See the car first.</strong> Inspect it in person and test-drive it before you decide.</li>
+<li><strong>Clear prices.</strong> If a car has a price, it’s on the website. If not, just ask.</li>
+<li><strong>Documents on request.</strong> We’ll show you the papers for any car before you pay.</li>
+<li><strong>Here after the sale.</strong> Same address, same phone number, whenever you have a question.</li>
 </ul>
 <h2>Who you’ll meet</h2>
-${S.team ? `<p>${esc(S.team)}</p>` : todo('Who buyers will meet at the yard: names and roles, and a team photo if possible.')}
+${S.team ? `<p>${esc(S.team)}</p>` : todo('Who buyers will meet when they visit: names and roles, and a team photo if possible.')}
 </div>
 <div data-reveal style="--i:1">
-<figure class="photo-frame">${photo('/assets/img/story-flags', [600, 900], `Cars under the canopy at the ${site.name} yard on LASU Road`, { w: 900, h: 1125, sizes: '(max-width: 760px) 100vw, 560px' })}</figure>
+<figure class="photo-frame">${photo('/assets/img/story-flags', [600, 900], `Cars under the canopy at ${site.name} on LASU Road`, { w: 900, h: 1125, sizes: '(max-width: 760px) 100vw, 560px' })}</figure>
 <div class="form">
 <h3>Registered business</h3>
 <p style="margin:0">${site.rcNumber ? `${esc(site.name)} · RC ${esc(site.rcNumber)}` : esc(site.name)}</p>
 ${S.credentials ? `<p style="margin-top:10px">${esc(S.credentials)}</p>` : todo('Dealer licence, verified-vendor platform and any associations, with numbers.')}
 <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-<h3>Visit the yard</h3>
+<h3>Visit us</h3>
 <p>${esc(fullAddress)}<br>${site.hoursDisplay.map(([d, h]) => `${esc(d)}: ${esc(h)}`).join('<br>')}</p>
 <div class="btn-row"><a class="btn btn-dark btn-sm" href="/contact/">${I.pin}Directions</a><a class="btn btn-line btn-sm" href="tel:${site.phone}" data-loc="about">${I.phone}${site.phoneDisplay}</a></div>
 </div>
 </div>
 </div></section>
-<section class="section on-ink cta-final"><div class="wrap" data-reveal><h2>Come and see the cars <em>in person</em>.</h2><p>Browse what’s in stock, then book a time to visit. Bring your mechanic if you like.</p><div class="btn-row"><a class="btn btn-gold" href="/cars/">See cars for sale${I.arrow}</a><a class="btn btn-line" href="${wa('Hello Hollydam Autos, I would like to visit the yard.')}" target="_blank" rel="noopener" data-loc="about-cta">${I.wa}Book a visit</a></div></div></section>`,
+<section class="section on-ink cta-final"><div class="wrap" data-reveal><h2>Come and see the cars <em>in person</em>.</h2><p>Check what’s in stock, then book a time to visit. You’re welcome to bring your mechanic.</p><div class="btn-row"><a class="btn btn-gold" href="/cars/">See cars for sale${I.arrow}</a><a class="btn btn-line" href="${wa('Hello Hollydam Autos, I would like to come and see your cars.')}" target="_blank" rel="noopener" data-loc="about-cta">${I.wa}Book a visit</a></div></div></section>`,
   });
 }
 
@@ -729,9 +729,9 @@ ${S.credentials ? `<p style="margin-top:10px">${esc(S.credentials)}</p>` : todo(
   if (!site.directions) todos.push('Contact: directions from LASU main gate (site.directions)');
   if (!site.geo.lat) todos.push('Map pin: site.geo lat/lng from the surviving Google Business Profile');
   const faq = [
-    ['Where is Hollydam Autos?', `Our yard is at ${fullAddress}, in Royal Estate along LASU Road.`],
+    ['Where is Hollydam Autos?', `We are at ${fullAddress}, in Royal Estate along LASU Road.`],
     ['When are you open?', site.hoursDisplay.map(([d, h]) => `${d}: ${h}`).join('. ') + '.'],
-    ['Can I inspect and test-drive a car?', 'Yes. Come to the yard to see any car in stock and take it for a test drive. You’re welcome to bring your own mechanic.'],
+    ['Can I inspect and test-drive a car?', 'Yes. Come in to see any car in stock and take it for a test drive. You’re welcome to bring your own mechanic.'],
     ['Do I need to book before I visit?', 'You can walk in during opening hours. If you’re coming to see a particular car, send us a WhatsApp first so we can confirm it’s still available.'],
   ];
   const crumbs = [['Home', '/'], ['Contact', '/contact/']];
@@ -739,19 +739,19 @@ ${S.credentials ? `<p style="margin-top:10px">${esc(S.credentials)}</p>` : todo(
     path: '/contact/',
     title: `Contact & Directions | ${site.name}, LASU Road, Lagos`,
     description: `Visit ${site.name} at ${fullAddress}. Call or WhatsApp ${site.phoneDisplay}. Open ${site.hoursDisplay[0][0]}, ${site.hoursDisplay[0][1]}.`,
-    crumbs, waMsg: 'Hello Hollydam Autos, I would like to visit the yard.',
+    crumbs, waMsg: 'Hello Hollydam Autos, I would like to come and see your cars.',
     schema: [{ '@type': 'ContactPage', url: abs('/contact/'), about: { '@id': dealerId } }, faqLd(faq)],
-    body: `${pageHero({ h1: 'Contact &amp; directions', eyebrow: 'Visit the yard', lead: `Call, WhatsApp or visit us in Royal Estate on LASU Road, ${esc(A.locality)}.`, crumbs })}
+    body: `${pageHero({ h1: 'Contact &amp; directions', eyebrow: 'Visit us', lead: `Call us, message us on WhatsApp or visit us in ${esc(A.locality)}.`, crumbs })}
 <section class="section"><div class="wrap split">
 <div data-reveal>
 <h2 style="margin-top:0">${esc(site.name)}</h2>
 <address class="nap" style="font-size:1.1rem">${esc(A.street)},<br>${esc(A.locality)}, ${esc(A.area)},<br>${esc(A.city)}, ${esc(A.region)} State, Nigeria</address>
-<div class="btn-row"><a class="btn btn-dark" href="tel:${site.phone}" data-loc="contact">${I.phone}${site.phoneDisplay}</a><a class="btn btn-wa" href="${wa('Hello Hollydam Autos, I would like to visit the yard.')}" target="_blank" rel="noopener" data-loc="contact">${I.wa}WhatsApp</a><a class="btn btn-line" data-track="directions" href="${directionsUrl}" target="_blank" rel="noopener">${I.pin}Directions</a></div>
+<div class="btn-row"><a class="btn btn-dark" href="tel:${site.phone}" data-loc="contact">${I.phone}${site.phoneDisplay}</a><a class="btn btn-wa" href="${wa('Hello Hollydam Autos, I would like to come and see your cars.')}" target="_blank" rel="noopener" data-loc="contact">${I.wa}WhatsApp</a><a class="btn btn-line" data-track="directions" href="${directionsUrl}" target="_blank" rel="noopener">${I.pin}Directions</a></div>
 <p style="margin-top:18px">Email: <a href="mailto:${site.email}">${site.email}</a></p>
 <h3 style="margin-top:32px">Opening hours</h3>
 ${hoursTable}
 <h3>Finding us</h3>
-${site.directions ? `<p>${esc(site.directions)}</p>` : `<p>We’re inside Royal Estate along LASU Road, ${esc(A.locality)}. Call us when you arrive and we’ll guide you to the gate.</p>${todo('Directions from LASU main gate, with a landmark near the estate entrance.')}`}
+${site.directions ? `<p>${esc(site.directions)}</p>` : `<p>We’re inside Royal Estate on LASU Road, ${esc(A.locality)}. Call us when you get close and we’ll direct you to the gate.</p>${todo('Directions from LASU main gate, with a landmark near the estate entrance.')}`}
 <h3 style="margin-top:32px">Send us a message</h3>
 <form class="form" id="contact-form" data-wa="Hello Hollydam Autos,">
 <div class="two"><div class="field"><label for="m-name">Your name *</label><input id="m-name" name="name" required autocomplete="name"></div>
@@ -775,7 +775,7 @@ ${faqHtml(faq)}
 // 404
 pages.push({
   path: '/404.html', noindex: true, title: `Page not found | ${site.name}`, description: 'This page could not be found. It may have been sold or moved. See the cars for sale at Hollydam Autos.',
-  body: `${pageHero({ h1: 'That page has <em>driven off</em>', lead: 'The car or page you’re looking for may have been sold or moved.' })}
+  body: `${pageHero({ h1: 'Page not found', lead: 'The car or page you’re looking for may have been sold or moved.' })}
 <section class="section"><div class="wrap"><div class="btn-row"><a class="btn btn-gold" href="/cars/">See cars for sale${I.arrow}</a><a class="btn btn-line" href="/">Go to the homepage</a></div></div></section>`,
 });
 

@@ -88,7 +88,7 @@ export default [
 
 <div class="aside-cta">
 <h2>Inspecting a car at Hollydam?</h2>
-<p>Bring your mechanic and this list. You can inspect and test-drive any car at our yard on LASU Road before you decide.</p>
+<p>Bring your mechanic and this list. You can inspect and test-drive any car at our premises on LASU Road before you decide.</p>
 <a class="btn btn-gold" href="/cars/">See cars in stock</a>
 </div>`,
   },
@@ -104,7 +104,7 @@ export default [
     updated: '2026-12-18',
     body: `
 <h2 id="where">Dealer or private seller?</h2>
-<p>A private seller may be cheaper, but you have little comeback if something goes wrong. A dealer with a fixed yard, a registered business and a phone number that stays the same is easier to hold to account. Whoever you buy from, the steps below are the same.</p>
+<p>A private seller may be cheaper, but you have little comeback if something goes wrong. A dealer with a fixed address, a registered business and a phone number that stays the same is easier to hold to account. Whoever you buy from, the steps below are the same.</p>
 
 <h2 id="documents">Documents a Nigerian-used car should have</h2>
 <ul class="checks">

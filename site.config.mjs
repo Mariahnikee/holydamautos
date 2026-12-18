@@ -69,7 +69,7 @@ export default {
   // ── About page details. Empty fields show as "To add" boxes in preview
   // mode and are left out entirely when preview is false.
   story: {
-    // TODO(client): who buyers will meet at the yard (names + roles).
+    // TODO(client): who buyers will meet when they visit (names + roles).
     team: '',
     // TODO(client): dealer licence, verified-vendor platform, associations.
     credentials: '',
