@@ -296,15 +296,9 @@ p { margin: 0 0 1em; }
 .story-photos figure { margin: 0; overflow: hidden; border-radius: var(--radius); }
 .story-photos .tall { transform: translateY(36px); }
 .story-photos img { width: 100%; height: auto; }
-.story blockquote { margin: 28px 0; padding: 0 0 0 22px; border-left: 2px solid var(--gold); font-family: var(--display); font-size: 1.6rem; line-height: 1.25; }
-.story blockquote cite { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: .85rem; color: var(--muted); }
-.signature { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-size: .92rem; }
-.signature img { width: 52px; height: 52px; border-radius: 50%; }
-.signature strong { display: block; }
-.signature span { color: var(--muted); }
 @media (max-width: 860px) { .story { grid-template-columns: 1fr; } .story-photos .tall { transform: none; } }
 
-/* Owner placeholders (preview mode only) */
+/* "To add before launch" placeholders (preview mode only) */
 .todo { border: 1px dashed #c9a54f; background: #fff9ea; color: #5c4510; border-radius: var(--radius); padding: 14px 16px; font-size: .9rem; margin: 0 0 16px; }
 .todo strong { display: block; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 2px; }
 .on-ink .todo { background: rgba(196, 161, 101, .08); color: var(--gold-soft); border-color: rgba(196, 161, 101, .5); }

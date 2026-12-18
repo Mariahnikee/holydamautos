@@ -20,7 +20,7 @@
 ### Design opportunities (from the reference sites)
 - **Autochek, Cars.ng, AutoQ** are marketplaces. They lead with search widgets, show monthly-payment pricing on every card, and use condition tags (Tokunbo / Local) and "Verified" badges. Their weakness is sameness: dense grids, stock car-studio imagery, and no sense of a real place or person.
 - **Joshlink** (your previous build) uses a centred hero over a stock night-road photo, red accent, mission/vision blocks, counters that read 0 and testimonials. Hollydam needs a distinct identity: left-aligned editorial layout, real yard photography, champagne rather than red, no counters, no stock imagery.
-- **Hollydam's edge:** it's one physical yard with real cars and a named owner. The design leans into that with real photos, a "visit the yard" section, the owner's name, and a WhatsApp chat about one exact car.
+- **Hollydam's edge:** it's one physical yard with real cars. The design leans into that with real photos, a "visit the yard" section and a WhatsApp chat about one exact car.
 
 ### SEO opportunities
 - Make landing pages (`/cars/toyota/` …) for "Toyota/Lexus/Mercedes-Benz cars for sale in Lagos", indexed only when real stock exists.
@@ -34,11 +34,11 @@
 ## 2. What changed
 - **Identity:** charcoal `#0b0c0e`, bone `#f5f2ec`, champagne `#c4a165` used as an accent. Instrument Serif display with Manrope text. Squared 6 px radii and hairline borders.
 - **Motion:** hero image clip-reveal and settle, staggered text rise, scroll reveals with per-card stagger, card hover lift and image zoom, animated mobile menu, cross-page fade via the View Transitions API. All CSS plus one IntersectionObserver. Disabled under `prefers-reduced-motion`. Content is never hidden without JS.
-- **Homepage:** 12 purposeful sections in the order from the brief. Testimonials render only when real ones exist.
+- **Homepage:** purposeful sections in the order from the brief. Testimonials render only when real ones exist.
 - **Inventory:** make, model (depends on make), body, condition, transmission, min/max price and sort, all kept in the URL. Clear-filters control, a collapsible filter panel on phones, and an empty state that routes to WhatsApp.
 - **Car pages:** gallery with thumbnails, key-spec strip, features, spec table (only known fields), a "Papers and condition" section that says nothing unverified, a sticky buy box, related cars, and a mobile bar with a WhatsApp message for this car.
-- **Content:** 4 buyer guides, a rewritten About page in plain language with clearly marked owner placeholders, and contact-page FAQs.
+- **Content:** 4 buyer guides, a rewritten About page in plain language with clearly marked placeholders, and contact-page FAQs.
 - **Honesty switches:** `preview` (samples and placeholders), `loan.confirmed` (rates/terms), `testimonials`, and optional `documents`/`inspection`/`vin`/`mileageKm` per car.
 
-## 3. Still needs the owner
+## 3. Still needed from the business
 Listed by the build on every run, and in README → "Before launch".

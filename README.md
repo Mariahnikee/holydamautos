@@ -7,12 +7,15 @@ npm run dev      # build + preview at http://localhost:4321
 npm run build    # writes dist/
 ```
 
-Deploy `dist/` to Cloudflare Pages or Netlify. `_redirects` and `_headers` are generated in their format.
+## Deploying on Netlify
+`netlify.toml` is already set up (build command `node build.mjs`, publish directory `dist`). In Netlify choose **Add new site → Import an existing project**, pick this GitHub repo, and keep the detected settings. Each push to the chosen branch redeploys, and other branches get preview URLs.
+
+The build writes `_redirects` (sold cars 301 to their make page) and `_headers` (long caching for `/assets/*`, security headers), and Netlify serves `404.html` for missing pages. Cloudflare Pages reads the same files if you ever switch.
 
 ## Where things live
 | File | What it controls |
 |---|---|
-| `site.config.mjs` | Name, address, phone, hours, socials, owner story, testimonials, loan terms, `preview` switch |
+| `site.config.mjs` | Name, address, phone, hours, socials, About page details, testimonials, loan terms, `preview` switch |
 | `data/cars.json` | Stock. One object per car |
 | `content/guides.mjs` | Buyer guides (`/guides/…`) |
 | `assets/css/style.css` | Design system: palette, type, layout, motion |
@@ -32,7 +35,7 @@ Deploy `dist/` to Cloudflare Pages or Netlify. `_redirects` and `_headers` are g
 | `/about/`, `/contact/` | trust signals (E-E-A-T), NAP, map, hours, directions |
 
 ## Preview mode vs launch
-`preview: true` (the default for now) shows the six **sample** cars and the dashed **"To add before launch"** boxes, so the owner can see what is missing. Set `preview: false` for launch: samples and placeholders disappear, and any sample URL 301s to `/cars/`. Each build lists the details still to confirm.
+`preview: true` (the default for now) shows the six **sample** cars and the dashed **"To add before launch"** boxes, so the business can see what is missing. Set `preview: false` for launch: samples and placeholders disappear, and any sample URL 301s to `/cars/`. Each build lists the details still to confirm.
 
 Nothing unconfirmed is stated as fact on the site:
 - Car-loan rate, deposit and tenors are shown only as calculator starting points until `loan.confirmed` is `true`. Monthly estimates on car cards appear only after that.
@@ -82,7 +85,7 @@ List the base path without size or extension (`/assets/cars/hd007/1`) in `images
 - [ ] Register the domain and set `url`; move email to `sales@<domain>`
 - [ ] Replace the 6 sample cars with real stock + photos, then set `preview: false`
 - [ ] Car loan: partner lender, real rate, minimum deposit, tenors, document list → `site.loan`, then `confirmed: true`
-- [ ] Owner story, quote, team, credentials → `site.story`; confirm RC number against the CAC certificate
+- [ ] Team and credentials → `site.story`; confirm RC number against the CAC certificate
 - [ ] Opening time and Sunday hours, directions from LASU gate, Facebook/TikTok handles, GBP review link
 - [ ] Genuine testimonials (with permission) → `site.testimonials`
 - [ ] GA4 ID; link GBP website field as `/?utm_source=gbp&utm_medium=organic&utm_campaign=gbp_listing`

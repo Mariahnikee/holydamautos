@@ -1,0 +1,9 @@
+# Netlify: builds the static site and serves ./dist.
+# The build also writes dist/_redirects (sold cars → 301) and dist/_headers
+# (asset caching, security headers), which Netlify picks up automatically.
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

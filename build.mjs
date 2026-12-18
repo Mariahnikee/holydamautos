@@ -122,7 +122,6 @@ const dealer = {
   priceRange: '₦₦₦',
   currenciesAccepted: 'NGN',
   paymentAccepted: 'Cash, Bank transfer, Car loan',
-  founder: { '@type': 'Person', name: site.owner },
   sameAs: [site.gbpUrl, ...Object.values(site.social)].filter(Boolean),
   makesOffer: [
     { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Car financing', url: abs('/car-loan/') } },
@@ -240,9 +239,6 @@ const pages = [];
   const featured = (live.filter(c => c.featured).length >= 3 ? live.filter(c => c.featured) : live).slice(0, 6);
   const bodies = uniq('body');
   const conds = uniq('condition');
-  const S = site.story;
-  if (!S.beginning) todos.push('About: Kareem’s story (site.story.beginning)');
-  if (!S.quote) todos.push('Pull quote from Kareem (site.story.quote)');
   pages.push({
     path: '/',
     preload: '<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-showroom-720.webp 720w, /assets/img/hero-showroom-1100.webp 1100w, /assets/img/hero-showroom-1600.webp 1600w" imagesizes="(max-width: 900px) 100vw, 55vw" fetchpriority="high">',
@@ -327,12 +323,9 @@ ${L.confirmed ? `<ul class="checks"><li>Deposit from ${L.downPct}% of the price<
 <figure>${photo('/assets/img/story-canopy', [800, 1200], `Toyota Highlanders and an Avalon parked under the canopy at ${site.name}`, { w: 1200, h: 900, sizes: '(max-width: 860px) 60vw, 360px' })}</figure>
 <figure class="tall">${photo('/assets/img/story-flags', [600, 900], `Cars under the canopy beside the flags at the ${site.name} yard`, { w: 900, h: 1125, sizes: '(max-width: 860px) 38vw, 230px' })}</figure>
 </div>
-<div data-reveal style="--i:1"><span class="eyebrow">The people behind the yard</span>
+<div data-reveal style="--i:1"><span class="eyebrow">The yard</span>
 <h2>A car dealer you can <em>visit, call and come back to</em>.</h2>
-<p>${esc(site.name)} is owned by ${esc(site.owner)} and run from our yard in Royal Estate on LASU Road. The cars are parked under cover, the gate is open six days a week, and the phone number on this website is the one we answer.</p>
-${S.beginning ? `<p>${esc(S.beginning)}</p>` : todo('Two or three sentences from Kareem: when Hollydam started, and why.')}
-${S.quote ? `<blockquote>“${esc(S.quote)}”<cite>${esc(site.owner)}</cite></blockquote>` : todo('A short line from Kareem to buyers, shown here as a quote.')}
-<div class="signature"><img src="/assets/img/logo-96.png" width="52" height="52" alt="" loading="lazy"><div><strong>${esc(site.owner)}</strong><span>Owner, ${esc(site.name)}</span></div></div>
+<p>${esc(site.name)} runs from our yard in Royal Estate on LASU Road. The cars are parked under cover, the gate is open six days a week, and the phone number on this website is the one we answer.</p>
 <p style="margin-top:24px"><a class="link-arrow" href="/about/">More about us${I.arrow}</a></p>
 </div>
 </div></section>
@@ -696,16 +689,14 @@ ${g.body}
   pages.push({
     path: '/about/',
     title: `About ${site.name} | Car Dealer on LASU Road, Isheri Olofin`,
-    description: `${site.name} is a car dealer at Royal Estate, 1 LASU Road, Isheri Olofin, Lagos, owned by ${site.owner}. Tokunbo and Nigerian-used cars, loans and swaps.`,
+    description: `${site.name} is a car dealer at Royal Estate, 1 LASU Road, Isheri Olofin, Alimosho, Lagos, selling tokunbo and Nigerian-used cars, with car loans and swaps.`,
     crumbs,
     schema: [{ '@type': 'AboutPage', url: abs('/about/'), about: { '@id': dealerId } }],
     body: `${pageHero({ h1: `About ${esc(site.name)}`, eyebrow: 'Our story', lead: `A car yard in Royal Estate on LASU Road, ${esc(A.locality)}, selling tokunbo and Nigerian-used cars to buyers across ${esc(A.area)} and beyond.`, crumbs })}
 <section class="section"><div class="wrap split">
 <div class="prose" data-reveal>
 <h2 style="margin-top:0">Who we are</h2>
-<p>${esc(site.name)} is owned by ${esc(site.owner)} and run from our yard at ${esc(A.street)}, ${esc(A.locality)}. We sell tokunbo and Nigerian-used cars, help buyers spread the cost through partner lenders, and take cars in part-exchange when you want to swap.</p>
-${S.beginning ? `<p>${esc(S.beginning)}</p>` : todo('Kareem’s story: when Hollydam started, what he did before, and why he opened the yard. Two or three short paragraphs in his own words.')}
-${S.quote ? `<blockquote style="margin:28px 0;padding-left:22px;border-left:2px solid var(--gold);font-family:var(--display);font-size:1.6rem;line-height:1.25">“${esc(S.quote)}”</blockquote>` : ''}
+<p>${esc(site.name)} runs from our yard at ${esc(A.street)}, ${esc(A.locality)}. We sell tokunbo and Nigerian-used cars, help buyers spread the cost through partner lenders, and take cars in part-exchange when you want to swap.</p>
 <h2>How we like to do business</h2>
 <ul class="checks">
 <li><strong>You see the car first.</strong> Inspect it at the yard and take it for a test drive before you decide.</li>
@@ -818,5 +809,5 @@ fs.copyFileSync(path.join(ROOT, 'assets/img/logo-96.png'), path.join(OUT, 'favic
 const samples = live.filter(c => c.sample).length;
 console.log(`Built ${pages.length} pages → dist/  (${indexable.length} in sitemap, ${sold.length} sold redirects)`);
 if (samples) console.log(`⚠  ${samples} sample car(s) shown (preview mode). They are noindexed; set preview: false or replace them before launch.`);
-if (site.preview) console.log('⚠  preview is on: owner placeholders are visible. Set preview: false in site.config.mjs for launch.');
+if (site.preview) console.log('⚠  preview is on: “To add before launch” placeholders are visible. Set preview: false in site.config.mjs for launch.');
 if (todos.length) console.log('⚠  Still to confirm:\n   - ' + todos.join('\n   - '));

@@ -9,11 +9,10 @@
 
 export default {
   name: 'Hollydam Autos',
-  owner: 'Kareem Oladeji Sikiru',
   // TODO(client): swap for the registered domain (no trailing slash).
   url: 'https://www.hollydamautos.com',
 
-  // Preview mode shows owner placeholders ("To add: …") and the sample cars.
+  // Preview mode shows placeholders ("To add: …") and the sample cars.
   // Set to false for launch: placeholders and sample listings disappear.
   preview: true,
 
@@ -67,13 +66,9 @@ export default {
   // GA4 measurement ID (G-XXXXXXX). Empty = no analytics script loaded.
   ga4: '',
 
-  // ── The owner's own words. Empty fields show as "To add" boxes in preview
+  // ── About page details. Empty fields show as "To add" boxes in preview
   // mode and are left out entirely when preview is false.
   story: {
-    // TODO(client): when Hollydam started and why, in Kareem's own words (2–4 sentences).
-    beginning: '',
-    // TODO(client): a short line from Kareem to buyers, used as a pull quote.
-    quote: '',
     // TODO(client): who buyers will meet at the yard (names + roles).
     team: '',
     // TODO(client): dealer licence, verified-vendor platform, associations.
