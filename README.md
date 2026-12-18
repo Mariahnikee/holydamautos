@@ -40,7 +40,7 @@ The build writes `_redirects` (sold cars 301 to their make page) and `_headers` 
 Nothing unconfirmed is stated as fact on the site:
 - Car-loan rate, deposit and tenors are shown only as calculator starting points until `loan.confirmed` is `true`. Monthly estimates on car cards appear only after that.
 - Testimonials render only when `testimonials` has genuine entries; there is no review schema.
-- Mileage, documents, VIN and features render only when present on the car.
+- Documents, VIN and features render only when present on the car. Mileage is not shown on the site.
 
 ## Managing stock
 Add an object to `data/cars.json` with a unique `id`:
@@ -49,7 +49,7 @@ Add an object to `data/cars.json` with a unique `id`:
 {
   "id": "hd007", "status": "available", "featured": true,
   "year": 2018, "make": "Toyota", "model": "Camry", "trim": "SE", "body": "Sedan",
-  "condition": "Tokunbo", "price": 21000000, "mileageKm": 68000,
+  "condition": "Tokunbo", "price": 21000000,
   "transmission": "Automatic", "fuel": "Petrol", "engine": "2.5L 4-cylinder",
   "color": "Black", "drive": "FWD", "vin": "",
   "features": ["Reverse camera"],
@@ -60,7 +60,7 @@ Add an object to `data/cars.json` with a unique `id`:
 }
 ```
 
-- `price: null` shows "Price on request". `mileageKm: null` shows "Ask us".
+- `price: null` shows "Price on request". Leave out any field you don't know and it isn't shown.
 - `status`: `available`, `reserved` (stays listed with a badge) or `sold` (removed from the site, URL 301s to the make page).
 - `documents` and `inspection` are optional. Fill them only with what has been checked.
 

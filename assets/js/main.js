@@ -99,7 +99,6 @@
         if (by === 'price-asc') return (pa || 9e15) - (pb || 9e15);
         if (by === 'price-desc') return (pb || 0) - (pa || 0);
         if (by === 'year-desc') return b.dataset.year - a.dataset.year;
-        if (by === 'km-asc') return (+a.dataset.km || 9e15) - (+b.dataset.km || 9e15);
         return 0;
       }) : order;
       sorted.forEach(c => grid.appendChild(c));

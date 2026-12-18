@@ -19,7 +19,6 @@ const year = new Date().getFullYear();
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const naira = n => '₦' + Math.round(n).toLocaleString('en-NG');
-const km = n => Math.round(n).toLocaleString('en-NG') + ' km';
 const abs = p => site.url + p;
 const wa = text => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 const A = site.address;
@@ -216,9 +215,9 @@ ${soc.length ? `<p>${soc.map(([k, u]) => `<a href="${u}" rel="noopener" target="
 const cardSizes = '(max-width: 640px) 100vw, (max-width: 980px) 50vw, 400px';
 function carCard(c, i = 0) {
   const msg = `Hello Hollydam Autos, I'm interested in the ${carName(c)} (ref ${ref(c)}). Is it still available?`;
-  const specs = [c.transmission, c.mileageKm ? km(c.mileageKm) : null, c.fuel, c.body].filter(Boolean);
-  return `<article class="car-card" data-reveal style="--i:${i % 3}" data-make="${esc(c.make)}" data-model="${esc(c.model)}" data-body="${esc(c.body)}" data-cond="${esc(c.condition)}" data-trans="${esc(c.transmission)}" data-price="${c.price || ''}" data-year="${c.year}" data-km="${c.mileageKm || ''}">
-<div class="car-media">${carPic(c, 0, { sizes: cardSizes })}<div class="badges"><span class="badge">${esc(c.condition)}</span>${c.status === 'reserved' ? '<span class="badge reserved">Reserved</span>' : ''}${c.sample && site.showNotes ? '<span class="badge sample">Sample listing</span>' : ''}</div></div>
+  const specs = [c.transmission, c.fuel, c.body].filter(Boolean);
+  return `<article class="car-card" data-reveal style="--i:${i % 3}" data-make="${esc(c.make)}" data-model="${esc(c.model)}" data-body="${esc(c.body)}" data-cond="${esc(c.condition)}" data-trans="${esc(c.transmission)}" data-price="${c.price || ''}" data-year="${c.year}">
+<div class="car-media">${carPic(c, 0, { sizes: cardSizes })}<div class="badges">${c.condition ? `<span class="badge">${esc(c.condition)}</span>` : ''}${c.status === 'reserved' ? '<span class="badge reserved">Reserved</span>' : ''}${c.sample && site.showNotes ? '<span class="badge sample">Sample listing</span>' : ''}</div></div>
 <div class="car-body">
 <h3 class="car-title"><a href="${carUrl(c)}"><span class="yr">${c.year}</span>${esc(c.make)} ${esc(c.model)}${c.trim ? ` <span class="trim">${esc(c.trim)}</span>` : ''}</a></h3>
 <ul class="specs" aria-label="Key details">${specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
@@ -381,7 +380,7 @@ ${sampleNote()}
 <div><label for="f-trans">Transmission</label><select id="f-trans">${opts(uniq('transmission'), 'Any')}</select></div>
 <div><label for="f-min">Min price</label><select id="f-min">${opts(money.slice(0, -1).map(String), 'No minimum', v => `From ₦${v / 1e6}m`)}</select></div>
 <div><label for="f-max">Max price</label><select id="f-max">${opts(money.slice(1).map(String), 'No maximum', v => `Up to ₦${v / 1e6}m`)}</select></div>
-<div><label for="f-sort">Sort by</label><select id="f-sort"><option value="">Recommended</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="year-desc">Newest first</option><option value="km-asc">Lowest mileage</option></select></div>
+<div><label for="f-sort">Sort by</label><select id="f-sort"><option value="">Recommended</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="year-desc">Newest first</option></select></div>
 </div>
 <div class="filter-foot"><p class="results-count" id="results-count" aria-live="polite">${plural(live.length, 'car')} available</p><button type="button" class="btn-clear" id="f-clear" hidden>Clear filters</button></div>
 </form>
@@ -440,14 +439,13 @@ for (const c of live) {
     ...(c.transmission ? { vehicleTransmission: c.transmission } : {}), ...(c.fuel ? { fuelType: c.fuel } : {}),
     ...(c.drive ? { driveWheelConfiguration: c.drive } : {}),
     ...(c.engine ? { vehicleEngine: { '@type': 'EngineSpecification', name: c.engine } } : {}),
-    ...(c.mileageKm ? { mileageFromOdometer: { '@type': 'QuantitativeValue', value: c.mileageKm, unitCode: 'KMT' } } : {}),
     ...(c.vin ? { vehicleIdentificationNumber: c.vin } : {}),
     itemCondition: c.condition === 'Brand new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
     ...(c.description ? { description: c.description } : {}),
     ...(imgs.length ? { image: imgs.map(e => abs(e.jpg)) } : {}),
     ...(c.price ? { offers: { '@type': 'Offer', price: c.price, priceCurrency: 'NGN', availability: c.status === 'reserved' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', url: abs(url), seller: { '@id': dealerId } } } : {}),
   };
-  const specs = [['Year', c.year], ['Make', c.make], ['Model', c.model], ['Trim', c.trim], ['Condition', c.condition], ['Mileage', c.mileageKm ? km(c.mileageKm) : null], ['Engine', c.engine], ['Transmission', c.transmission], ['Fuel', c.fuel], ['Drive', c.drive], ['Body type', c.body], ['Colour', c.color], ['VIN', c.vin], ['Stock ref', ref(c)]].filter(([, v]) => v);
+  const specs = [['Year', c.year], ['Make', c.make], ['Model', c.model], ['Trim', c.trim], ['Condition', c.condition], ['Engine', c.engine], ['Transmission', c.transmission], ['Fuel', c.fuel], ['Drive', c.drive], ['Body type', c.body], ['Colour', c.color], ['VIN', c.vin], ['Stock ref', ref(c)]].filter(([, v]) => v);
   const msg = `Hello Hollydam Autos, I'm interested in the ${name} (ref ${ref(c)})${c.price ? ` listed at ${naira(c.price)}` : ''}. Is it still available? ${abs(url)}`;
   const related = [...live.filter(o => o.id !== c.id && o.make === c.make), ...live.filter(o => o.id !== c.id && o.make !== c.make && o.body === c.body), ...live.filter(o => o.id !== c.id && o.make !== c.make && o.body !== c.body)].slice(0, 3);
   const docs = c.documents?.length ? c.documents : null;
@@ -455,9 +453,9 @@ for (const c of live) {
     path: url, ogType: 'product', noindex: !!c.sample, car: c.id, waMsg: msg,
     ogImage: imgs.length ? imgs[0].jpg : null,
     title: `${name} for Sale in Lagos | ${site.name}`,
-    description: `${c.condition} ${name}${c.mileageKm ? `, ${km(c.mileageKm)}` : ''}${c.transmission ? `, ${c.transmission.toLowerCase()}` : ''}${c.color ? `, ${c.color}` : ''}. ${c.price ? naira(c.price) : 'Price on request'}. See it at ${site.name}, LASU Road, ${A.locality}, Lagos.`,
+    description: `${c.condition ? c.condition + ' ' : ''}${name}${c.transmission ? `, ${c.transmission.toLowerCase()}` : ''}${c.color ? `, ${c.color}` : ''}. ${c.price ? naira(c.price) : 'Price on request'}. See it at ${site.name}, LASU Road, ${A.locality}, Lagos.`,
     crumbs, schema: [ld],
-    body: `${pageHero({ h1: esc(name), eyebrow: `${esc(c.condition)} · ${esc(c.body || '')} · Ref ${ref(c)}`, crumbs, lead: [c.mileageKm ? km(c.mileageKm) : null, c.transmission, c.fuel, c.color].filter(Boolean).map(esc).join(' · '),
+    body: `${pageHero({ h1: esc(name), eyebrow: [c.condition, c.body, `Ref ${ref(c)}`].filter(Boolean).map(esc).join(' · '), crumbs, lead: [c.transmission, c.fuel, c.color].filter(Boolean).map(esc).join(' · '),
       extra: `<div class="detail-head" style="margin-top:22px"><div class="price-big${c.price ? '' : ' ask'}">${c.price ? naira(c.price) : 'Price on request'}</div></div>` })}
 <section class="section tight"><div class="wrap">
 ${c.sample && site.preview && site.showNotes ? '<p class="notice" style="margin-bottom:24px">Sample listing: this shows how a real car page will look. It is hidden from Google and will be replaced by real stock.</p>' : ''}
@@ -466,19 +464,15 @@ ${c.sample && site.preview && site.showNotes ? '<p class="notice" style="margin-
 <div class="gallery-main" id="gallery-main">${carPic(c, 0, { eager: true, sizes: '(max-width: 900px) 100vw, 720px' })}</div>
 ${imgs.length > 1 ? `<div class="thumbs" aria-label="More photos">${imgs.map((e, i) => `<button type="button" aria-label="Show photo ${i + 1} of ${imgs.length}" aria-current="${i === 0}" data-src="${esc(e.jpg)}" data-srcset="${esc(e.jpgSet)}" data-webp="${esc(e.webpSet)}" data-alt="${esc(carAlt(c, i, e))}"><img src="${esc(e.jpg)}" alt="" loading="lazy" width="200" height="150"></button>`).join('')}</div>` : ''}
 <dl class="key-specs">
-<div><dt>Year</dt><dd>${c.year}</dd></div>
-<div><dt>Mileage</dt><dd>${c.mileageKm ? km(c.mileageKm) : 'Ask us'}</dd></div>
-<div><dt>Gearbox</dt><dd>${esc(c.transmission || 'Ask us')}</dd></div>
-<div><dt>Fuel</dt><dd>${esc(c.fuel || 'Ask us')}</dd></div>
+${[['Year', c.year], ['Gearbox', c.transmission], ['Fuel', c.fuel], ['Engine', c.engine], ['Colour', c.color]].filter(([, v]) => v).slice(0, 4).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
 </dl>
 ${c.description ? `<div class="detail-block"><h2>About this car</h2><p>${esc(c.description)}</p></div>` : ''}
 ${c.features?.length ? `<div class="detail-block"><h2>Key features</h2><ul class="checks features-list">${c.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
 <div class="detail-block"><h2>Specifications</h2>
 <table class="spec-table"><caption class="sr-only">Specifications of the ${esc(name)}</caption><tbody>${specs.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>
-<div class="detail-block"><h2>Papers and condition</h2>
+${docs || c.inspection ? `<div class="detail-block"><h2>Documents</h2>
 ${docs ? `<ul class="checks">${docs.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
-${c.inspection ? `<p>${esc(c.inspection)}</p>` : ''}
-<p>${docs ? 'We’ll show you the original documents in person before you pay.' : 'Ask us which documents come with this car and we’ll show you the originals in person before you pay.'} New to this? Read <a href="/guides/${c.condition === 'Tokunbo' ? 'tokunbo-car-buying-checklist' : 'buying-a-used-car-in-lagos'}/">what to check before you buy</a>.</p></div>
+${c.inspection ? `<p>${esc(c.inspection)}</p>` : ''}</div>` : ''}
 </div>
 <aside class="buy-box" aria-label="Price and enquiry">
 <div class="status${c.status === 'reserved' ? ' reserved' : ''}">${c.status === 'reserved' ? 'Reserved: ask to join the waiting list' : 'Available: come and see it'}</div>
