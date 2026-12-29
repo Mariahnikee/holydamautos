@@ -475,12 +475,16 @@ textarea { min-height: 120px; resize: vertical; }
 .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 70; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--wa); color: #fff; text-decoration: none; font-weight: 700; font-size: .92rem; box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .5); transform: translateY(120%); opacity: 0; transition: transform .5s var(--ease), opacity .4s var(--ease), background-color .2s; }
 .wa-float.show, .no-js .wa-float { transform: none; opacity: 1; }
 .wa-float:hover { background: var(--wa-hover); }
+body:has(#nl-badge-frame) .wa-float { bottom: 72px; }
 .wa-float svg { width: 24px; height: 24px; }
 .mobile-bar { display: none; }
 @media (max-width: 760px) {
   .wa-float { display: none; }
   .mobile-bar { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(11, 12, 14, .96); backdrop-filter: blur(10px); border-top: 1px solid var(--ink-line); }
   .mobile-bar .btn { min-height: 46px; padding: .6em; }
+  /* Netlify's free-plan badge is fixed bottom-right: keep our buttons above it. */
+  body:has(#nl-badge-frame) .mobile-bar { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  body:has(#nl-badge-frame) .footer { padding-bottom: 152px; }
   .mobile-bar .btn-line { color: #fff; border-color: rgba(255, 255, 255, .3); }
   .footer { padding-bottom: 96px; }
 }

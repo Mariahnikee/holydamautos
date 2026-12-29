@@ -9,8 +9,10 @@
 
 export default {
   name: 'Hollydam Autos',
-  // TODO(client): swap for the registered domain (no trailing slash).
-  url: 'https://www.hollydamautos.com',
+  // The address the site is really served from (no trailing slash). Used in
+  // canonicals, share previews, the sitemap and WhatsApp messages, so it must work.
+  // TODO(client): change to the registered domain once it is connected in Netlify.
+  url: 'https://holydamautos.netlify.app',
 
   // Preview mode shows placeholders ("To add: …") and the sample cars.
   // Set to false for launch: placeholders and sample listings disappear.

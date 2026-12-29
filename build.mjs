@@ -258,7 +258,7 @@ const pages = [];
 <section class="section paper"><div class="wrap split center">
 <p class="statement" data-reveal>See the car in person and test-drive it <em>before you pay</em>.</p>
 <div class="intro-body" data-reveal style="--i:1">
-<p>${esc(site.name)} is a car dealer in ${esc(A.locality)}, ${esc(A.area)}. Every car listed here shows its price, year and condition, and you can ask about any car on WhatsApp with one tap.</p>
+<p>${esc(site.name)} is a car dealer in ${esc(A.locality)}, ${esc(A.area)}. Every car listed here shows its price and main details, and you can ask about any car on WhatsApp with one tap.</p>
 <p>Pay in full, pay part of it with a car loan, or swap your current car toward a new one.</p>
 <ul class="intro-facts">
 <li><strong>Where</strong>${esc(A.locality)}, ${esc(A.area)}</li>
